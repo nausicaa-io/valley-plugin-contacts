@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import * as React from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { CONTACTS_DIRECTORY_V1, PLUGIN_SURFACE_V1, type PluginIndexPage } from '@valley/plugin-sdk'
 import type { IndexEntry } from '@valley/plugin-sdk/types'
 import { IMAGE_EXTENSIONS } from '@valley/plugin-sdk/fileTypes'

@@ -1,15 +1,4 @@
 const CSS = `
-/* A group that comes from Preferences is shared with every other plugin — the
-   tag says so, because editing that row changes it everywhere. */
-.contacts-group-scope {
-  flex-shrink: 0;
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-color-alt);
-  color: var(--text-tertiary);
-  font-size: var(--smaller-font-size);
-}
-
 /* ---- Left sidebar panel ---------------------------------------------- */
 .ct-panel { display:flex; flex-direction:column; height:100%; min-height:0; }
 .ct-iconbtn { display:grid; place-items:center; width:26px; height:26px; border:none; border-radius:6px;
@@ -246,11 +235,8 @@ const CSS = `
   color:var(--text-secondary); font-size:0.75rem; cursor:pointer; }
 .ct-rep-add:hover { color:var(--text-color); border-color:var(--text-secondary); }
 .ct-rep-add svg { width:13px; height:13px; }
-.ct-form-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:4px; }
-.ct-form-delete { margin-right:auto; }
 .ct-form-section-title { font-size:0.6875rem; font-weight:650; text-transform:uppercase; letter-spacing:.04em;
   color:var(--text-tertiary); margin-bottom:-4px; }
-.ct-form-status { min-height:1em; font-size:0.6875rem; color:var(--text-tertiary); }
 .ct-form-error { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; font-size:0.75rem;
   color:var(--tint-red-text, #b91c1c); }
 /* The Properties sidebar: one column, rows wrap instead of overflowing. */

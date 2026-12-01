@@ -27,8 +27,6 @@ export function newLocalGroupId(): string {
   return `local-${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`
 }
 
-export const isLocalGroup = (id: string): boolean => LOCAL_ID.test(id)
-
 /** The shared registry off core state; anything malformed reads as no groups. */
 export function getSharedGroups(owner = api): ContactGroup[] {
   return normalizeGroups(owner.getState().groups)

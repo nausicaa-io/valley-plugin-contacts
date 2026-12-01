@@ -40,16 +40,6 @@ export const inputSchemas = {
   'contacts.restore': z.object({ token: z.string().min(1).max(256) }).strict()
 }
 const summarySchema = contactSchema.pick({ relPath: true, fileName: true, displayName: true, firstName: true, lastName: true, nickname: true, groups: true })
-const savedSchema = z.object({ contact: contactSchema, baseline: baseline.nullable(), editorConflict: z.boolean() }).strict()
-export const outputSchemas = {
-  'contacts.list': z.object({ contacts: z.array(summarySchema), errors: z.array(z.object({ path: z.string(), message: z.string() }).strict()), next: z.number().int().nonnegative().nullable() }).strict(),
-  'contacts.read': z.object({ contact: contactSchema, content: z.string(), baseline }).strict(),
-  'contacts.create': savedSchema,
-  'contacts.update': savedSchema,
-  'contacts.delete': z.object({ ok: z.literal(true), destination: z.enum(['system', 'realm']), token: z.string().optional(), editorConflict: z.boolean(), recoverySaved: z.boolean() }).strict(),
-  'contacts.rename': savedSchema,
-  'contacts.restore': z.object({ ok: z.literal(true), restoredPath: z.string() }).strict()
-}
 function bounded<T>(fields: T): T {
   if (JSON.stringify(fields).length > FIELDS_LIMIT) throw Object.assign(new Error('Contact fields exceed their size limit'), { code: 'RESOURCE_LIMIT', outcome: 'not-applied', retryable: false })
   return fields

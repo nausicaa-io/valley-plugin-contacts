@@ -9,7 +9,7 @@ import { allGroups, getSocialLinks, groupColorFor, normalizeGroupName, parentGro
 import { RELATION_COLORS, RELATION_LABELS } from './relationGraphModel'
 import { formatContactBirthdate, initials } from './util'
 import { resolveSocial } from './social'
-import { Building, Cake, Link, Mail, MapPin, Phone, Plus, X } from './icons'
+import { Building, Cake, Link, Mail, MapPin, Phone, X } from './icons'
 import { uiText } from './localization'
 import { getContactGroups } from './groups'
 import { GroupMenuButton } from './groupMenu'

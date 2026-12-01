@@ -102,7 +102,7 @@ describe('DetailView group chips', () => {
 
     const items = await openGroupMenu(mock)
     expect(items.map((item) => [item.label, item.checked])).toEqual([['No group', false], ['fungi', true], ['plants', false]])
-    act(() => items.find((item) => item.label === 'plants')!.onSelect!())
+    act(() => items.find((item) => item.label === 'plants')!.onSelect!({ newTab: false }))
 
     await waitFor(() => expect(lastSavedContent(mock)).toContain('CATEGORIES:fungi,plants'))
     expect(lastSavedContent(mock)).toContain('NOTE:Original note')
@@ -115,13 +115,13 @@ describe('DetailView group chips', () => {
     await screen.findByText('Original note')
 
     const first = await openGroupMenu(mock)
-    await act(async () => { first.find((item) => item.label === 'fungi')!.onSelect!() })
+    await act(async () => { first.find((item) => item.label === 'fungi')!.onSelect!({ newTab: false }) })
     await waitFor(() => expect(lastSavedContent(mock)).toContain('CATEGORIES:plants'))
     await waitFor(() => expect(screen.getByText('Group').closest('button')!.disabled).toBe(false))
     vi.restoreAllMocks()
     const second = await openGroupMenu(mock)
     expect(second[0].checked).toBe(false)
-    await act(async () => { second[0].onSelect!() })
+    await act(async () => { second[0].onSelect!({ newTab: false }) })
     await waitFor(() => expect(lastSavedContent(mock)).not.toContain('CATEGORIES'))
   })
 
