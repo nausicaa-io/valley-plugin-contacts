@@ -2,7 +2,7 @@ import { assetUrlForRelPath } from '@valley/plugin-sdk/fileTypes'
 import type { ValleyPluginApi } from '@valley/plugin-sdk'
 import { CONTACT_PLACES_LIMITS, CONTACT_PLACES_V1, type ContactPlaceEntry, type ContactPlacesSnapshot } from './contactPlacesContract'
 import { getStore } from './store'
-import { getSettings, groupColorFor, labelEntry } from './data'
+import { LABELS_KEY, groupColorFor, labelEntry, normalizeContactLabels } from './data'
 import { contactIconSvg, subscribeContactIcons } from './contactIcons'
 import { initials } from './util'
 
@@ -25,7 +25,7 @@ export function registerContactPlaces(api: ValleyPluginApi): () => void {
     const snap = store.getSnapshot()
     if (!force && snap.contacts === last?.contacts && snap.groupConfigs === last.groupConfigs && snap.coverPaths === last.coverPaths) return
     last = snap
-    const labels = getSettings(api).labels
+    const labels = normalizeContactLabels(api.settings.get()[LABELS_KEY])
     const contacts: ContactPlaceEntry[] = snap.contacts.slice(0, CONTACT_PLACES_LIMITS.contacts).map((contact) => {
       const cover = snap.coverPaths[contact.relPath]
       const subtitle = contact.profession || contact.organization[0]?.title || contact.organization[0]?.name || ''
@@ -61,7 +61,14 @@ export function registerContactPlaces(api: ValleyPluginApi): () => void {
   refresh()
   const offStore = store.subscribe(() => refresh())
   const offIcons = subscribeContactIcons(() => refresh(true), api)
-  const offSettings = api.settings.subscribe(() => refresh(true))
+  // Only the label looks come from Settings; other writes (the open contact, groups) leave the places as they are.
+  let labelsKey = JSON.stringify(api.settings.get()[LABELS_KEY] ?? null)
+  const offSettings = api.settings.subscribe(() => {
+    const next = JSON.stringify(api.settings.get()[LABELS_KEY] ?? null)
+    if (next === labelsKey) return
+    labelsKey = next
+    refresh(true)
+  })
   const offExtension = api.interop.extensions.provide(CONTACT_PLACES_V1, {
     id: 'contacts',
     icon: CONTACT_PLACES_ICON,

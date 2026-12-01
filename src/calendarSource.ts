@@ -9,7 +9,7 @@ import type { Contact } from './types'
 import { getStore } from './store'
 import { uiText } from './localization'
 import { setContactMode } from './contactView'
-import { getSettings } from './data'
+import { BIRTHDAY_STYLE_KEY, getSettings, normalizeBirthdayStyle } from './data'
 import { contactIconSvg, subscribeContactIcons } from './contactIcons'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -127,9 +127,16 @@ export function registerBirthdaySource(api: ValleyPluginApi): () => void {
     },
     configure: () => api.workspace.openOwnSettings()
   }
+  let birthdaysInput: readonly Contact[] | undefined
+  let birthdaysKey = ''
   const refresh = (): void => {
-    const style = getSettings(api).birthday
-    const next = JSON.stringify([style, contactIconSvg(style.icon, 'birthday', api) ?? '', store.getSnapshot().contacts.filter((contact) => contact.birthdate).map((contact) => [contact.relPath, contact.displayName, contact.birthdate, contact.groups[0] ?? ''])])
+    const style = normalizeBirthdayStyle(api.settings.get()[BIRTHDAY_STYLE_KEY])
+    const contacts = store.getSnapshot().contacts
+    if (contacts !== birthdaysInput) {
+      birthdaysInput = contacts
+      birthdaysKey = JSON.stringify(contacts.filter((contact) => contact.birthdate).map((contact) => [contact.relPath, contact.displayName, contact.birthdate, contact.groups[0] ?? '']))
+    }
+    const next = `${JSON.stringify([style, contactIconSvg(style.icon, 'birthday', api) ?? ''])}${birthdaysKey}`
     if (next === signature) return
     signature = next
     revision++

@@ -23,8 +23,6 @@ export const ALL = '__all__'
 
 export const DEFAULT_AVATAR_COLOR = '#8f969f'
 
-/** File name a contact note falls back to when it has no name at all. */
-
 export interface ContactsSettings {
   contactsRoot: string
   /** The groups Contacts offers: shared and Contacts-only, each while its switch is on. */
@@ -150,6 +148,8 @@ export function getSocialLinks(): SocialLink[] {
 }
 
 const CONTACT_READS = 4
+/** `localeCompare` with the default locale, built once instead of per comparison. */
+const NAME_ORDER = new Intl.Collator()
 
 /**
  * The live contact list. The index reports which `.vcf` files exist (with size
@@ -161,7 +161,9 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
   const files = new Map<string, FileRecord>()
   const queue: Array<{ path: string; record: FileRecord }> = []
   const warned = new Set<string>()
+  let queued = 0
   let reading = 0
+  let pending = 0
   let generation = 0
   let notify = false
   let previousInput: Contact[] = []
@@ -183,8 +185,9 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
   let realm = owner.getState().realm?.path
   const equalItems = <T>(a: T[], b: T[]): boolean => a.length === b.length && a.every((value, index) => value === b[index])
   const pump = (): void => {
-    while (reading < CONTACT_READS && queue.length) {
-      const { path, record } = queue.shift()!
+    while (reading < CONTACT_READS && queued < queue.length) {
+      const { path, record } = queue[queued++]
+      if (queued === queue.length) { queue.length = 0; queued = 0 }
       if (files.get(path) !== record) continue
       reading++
       const epoch = generation
@@ -204,9 +207,11 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
       }).finally(() => {
         if (epoch !== generation) return
         reading--
-        if (files.get(path) === record) record.pending = false
+        const current = files.get(path) === record && record.pending
+        if (current) { record.pending = false; pending-- }
         pump()
-        if (!notify) {
+        // Views only take a list once every card is read, so only the last read of a refresh reloads them.
+        if (current && !pending && !notify) {
           notify = true
           queueMicrotask(() => { notify = false; onLoaded() })
         }
@@ -217,7 +222,9 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
     generation++
     files.clear()
     queue.length = 0
+    queued = 0
     reading = 0
+    pending = 0
     previousInput = []
     contacts = []
     groupsKey = ''; groupConfigs = []; treeKey = ''; groupTree = []
@@ -227,7 +234,7 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
   }
   return {
     /** Whether every listed card has been read at its current signature. */
-    settled: (): boolean => ![...files.values()].some((record) => record.pending),
+    settled: (): boolean => pending === 0,
     contacts: (settings: ContactsSettings): Contact[] => {
       const state = owner.getState()
       if (realm !== state.realm?.path) { reset(); realm = state.realm?.path }
@@ -235,6 +242,7 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
       const retained = new Set<string>()
       const next: Contact[] = []
       const images: string[] = []
+      const canonical = JSON.stringify(settings.groups.map((group) => group.name))
       for (const entry of readEntries()) {
         if (isImagePath(entry.relPath)) { images.push(entry.relPath); continue }
         if (!entry.relPath.startsWith(prefix) || !entry.relPath.toLowerCase().endsWith(CONTACT_EXTENSION)) continue
@@ -243,12 +251,13 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
         let record = files.get(entry.relPath)
         if (!record || record.key !== key) {
           // Keep serving the previous card while its new bytes are read.
+          if (record?.pending) pending--
           record = { key, contact: record?.contact ?? null, pending: true, grouped: record?.grouped, groupsKey: record?.groupsKey }
+          pending++
           files.set(entry.relPath, record)
           queue.push({ path: entry.relPath, record })
         }
         if (!record.contact) continue
-        const canonical = JSON.stringify(settings.groups.map((group) => group.name))
         if (!record.grouped || record.groupsKey !== canonical || record.grouped.relPath !== record.contact.relPath) {
           const groups = record.contact.groups.map((name) => canonicalGroupName(name, settings.groups) ?? name)
           record.grouped = equalItems(groups, record.contact.groups) ? record.contact : { ...record.contact, groups }
@@ -256,11 +265,11 @@ export function createContactProjection(owner: ValleyPluginApi, readEntries = ()
         }
         next.push(record.grouped)
       }
-      for (const path of [...files.keys()]) if (!retained.has(path)) files.delete(path)
+      if (files.size > retained.size) for (const [path, record] of files) if (!retained.has(path)) { if (record.pending) pending--; files.delete(path) }
       pump()
       if (!equalItems(next, previousInput)) {
         previousInput = next
-        const sorted = next.slice().sort((a, b) => a.displayName.localeCompare(b.displayName))
+        const sorted = next.slice().sort((a, b) => NAME_ORDER.compare(a.displayName, b.displayName))
         if (!equalItems(sorted, contacts)) contacts = sorted
       }
       const nextImages = JSON.stringify(images)
@@ -424,8 +433,10 @@ function baseName(path: string): string {
   return path.split('/').pop() ?? path
 }
 
+const IMAGE_EXTENSION_SET: ReadonlySet<string> = new Set(IMAGE_EXTENSIONS)
+
 function isImagePath(path: string): boolean {
-  return (IMAGE_EXTENSIONS as readonly string[]).includes(fileExtension(path))
+  return IMAGE_EXTENSION_SET.has(fileExtension(path))
 }
 
 export function resolveCoverPath(entries: readonly PluginIndexEntry[], cover: string | undefined): string | null {

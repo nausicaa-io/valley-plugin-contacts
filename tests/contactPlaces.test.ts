@@ -55,4 +55,25 @@ describe('contacts.places', () => {
     off()
     expect(mock.api.interop.extensions.providers(CONTACT_PLACES_V1)).toEqual([])
   })
+
+  it('rebuilds the places only when the label looks change, not on other settings writes', async () => {
+    const mock = createMockValleyApi({
+      manifest: { id: 'contacts' },
+      settings: { contactsRoot: 'People' },
+      ...cardRealm({ 'People/Fern.vcf': { firstName: 'Fern', place: [{ value: 'Harbor Lab', type: 'Work' }] } })
+    })
+    initRuntime(mock.api)
+    await getStore(mock.api).ready()
+    const off = registerContactPlaces(mock.api)
+    const [provider] = mock.api.interop.extensions.providers(CONTACT_PLACES_V1)
+    const listener = vi.fn()
+    provider.extension.subscribe(listener)
+    const before = provider.extension.getSnapshot()
+    await mock.api.settings.set('lastOpen', { selectedPath: 'People/Fern.vcf', mode: 'detail' })
+    expect(provider.extension.getSnapshot()).toBe(before)
+    await mock.api.settings.set('labels', { place: [{ name: 'Work', icon: 'work', color: 'palette:red' }] })
+    expect(provider.extension.getSnapshot().contacts[0].places[0]).toMatchObject({ label: 'Work', color: 'palette:red' })
+    expect(listener).toHaveBeenCalledOnce()
+    off()
+  })
 })

@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import type { ComponentType, ReactElement } from 'react'
 import { React, api } from './runtime'
 import { useContacts, getStore } from './store'
 import { paletteCssValue } from '@valley/plugin-sdk/palette'
@@ -171,52 +171,76 @@ function GroupsSection({ tree, groupConfigs, selected, onSelect }: {
   )
 }
 
+/** Search text per card; a card object is replaced whenever it changes. */
+const haystacks = new WeakMap<Contact, string>()
+function haystackOf(contact: Contact): string {
+  let text = haystacks.get(contact)
+  if (text === undefined) haystacks.set(contact, text = searchHaystack(contact))
+  return text
+}
+
+interface ContactRowProps {
+  contact: Contact
+  coverPath: string | null | undefined
+  active: boolean
+  showGroups: boolean
+}
+
+function ContactRowView({ contact: c, coverPath, active, showGroups }: ContactRowProps): ReactElement {
+  const avatar = avatarSource(c, coverPath)
+  const subtitle = contactSubtitle(c)
+  return (
+    <button
+      className={`ct-row${active ? ' active' : ''}`}
+      onClick={(event) => getStore(api).openContact(c.relPath, { newTab: api.ui.hasModKey(event) })}
+      onAuxClick={(event) => { if (event.button === 1) getStore(api).openContact(c.relPath, { newTab: true }) }}
+    >
+      <span className="ct-avatar">
+        {initials(c.displayName) || <User />}
+        {avatar && (
+          <img
+            className="ct-avatar-img"
+            src={avatar}
+            alt=""
+            loading="lazy"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
+          />
+        )}
+      </span>
+      <span className="ct-row-meta">
+        <span className="ct-row-name">{c.displayName}</span>
+        {subtitle && <span className="ct-row-sub">{subtitle}</span>}
+        {showGroups && c.groups.length > 0 && (
+          <span className="ct-row-tags">
+            {c.groups.slice(0, MAX_TAGS).map((group) => (
+              <span key={group} className="ct-tag" title={group}><span>{group}</span></span>
+            ))}
+            {c.groups.length > MAX_TAGS && <span className="ct-tag ct-tag-more" title={c.groups.slice(MAX_TAGS).join(', ')}>+{c.groups.length - MAX_TAGS}</span>}
+          </span>
+        )}
+      </span>
+    </button>
+  )
+}
+
+/** The memoised row, made from the host's React once the runtime has started. */
+const rowTypes = new WeakMap<object, ComponentType<ContactRowProps>>()
+function contactRowType(): ComponentType<ContactRowProps> {
+  let type = rowTypes.get(React)
+  if (!type) rowTypes.set(React, type = React.memo(ContactRowView))
+  return type
+}
+
 export function Panel(): ReactElement {
   const snap = useContacts(api)
   const showGroups = useShowGroupsInList()
   const store = getStore(api)
   const [query, setQuery] = React.useState('')
+  const ContactRow = contactRowType()
 
-  const inGroup = filterBySelectedGroups(snap.contacts, snap.selectedGroups)
+  const inGroup = React.useMemo(() => filterBySelectedGroups(snap.contacts, snap.selectedGroups), [snap.contacts, snap.selectedGroups, snap.rev])
   const q = query.trim().toLowerCase()
-  const visible = q ? inGroup.filter((c) => searchHaystack(c).includes(q)) : inGroup
-  const renderContact = (c: Contact): ReactElement => {
-    const avatar = avatarSource(c, snap.coverPaths[c.relPath])
-    const subtitle = contactSubtitle(c)
-    return (
-      <button
-        key={c.relPath}
-        className={`ct-row${c.relPath === snap.selectedPath ? ' active' : ''}`}
-        onClick={(event) => store.openContact(c.relPath, { newTab: api.ui.hasModKey(event) })}
-        onAuxClick={(event) => { if (event.button === 1) store.openContact(c.relPath, { newTab: true }) }}
-      >
-        <span className="ct-avatar">
-          {initials(c.displayName) || <User />}
-          {avatar && (
-            <img
-              className="ct-avatar-img"
-              src={avatar}
-              alt=""
-              loading="lazy"
-              onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none' }}
-            />
-          )}
-        </span>
-        <span className="ct-row-meta">
-          <span className="ct-row-name">{c.displayName}</span>
-          {subtitle && <span className="ct-row-sub">{subtitle}</span>}
-          {showGroups && c.groups.length > 0 && (
-            <span className="ct-row-tags">
-              {c.groups.slice(0, MAX_TAGS).map((group) => (
-                <span key={group} className="ct-tag" title={group}><span>{group}</span></span>
-              ))}
-              {c.groups.length > MAX_TAGS && <span className="ct-tag ct-tag-more" title={c.groups.slice(MAX_TAGS).join(', ')}>+{c.groups.length - MAX_TAGS}</span>}
-            </span>
-          )}
-        </span>
-      </button>
-    )
-  }
+  const visible = React.useMemo(() => q ? inGroup.filter((c) => haystackOf(c).includes(q)) : inGroup, [inGroup, q])
 
   return (
     <div className="ct-panel">
@@ -254,7 +278,7 @@ export function Panel(): ReactElement {
               : uiText('auto.e61bff8c93ec')}
           </div>
         ) : (
-          visible.map(renderContact)
+          visible.map((c) => <ContactRow key={c.relPath} contact={c} coverPath={snap.coverPaths[c.relPath]} active={c.relPath === snap.selectedPath} showGroups={showGroups} />)
         )}
       </div>
     </div>
