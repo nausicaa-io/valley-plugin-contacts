@@ -103,6 +103,17 @@ describe('contacts:list / get', () => {
     expect((result as { value: Contact[] }).value.map((c) => c.displayName)).toEqual(['Otter Riverbank'])
   })
 
+  it('lists and gets a contact whose address was picked on the map, coordinates included', async () => {
+    const place = { latitude: 46.948, longitude: 7.447, street: 'Bundesplatz', houseNumber: '3', postcode: '3005', city: 'Bern', region: 'BE', country: 'Switzerland', countryCode: 'CH' }
+    const mock = setup({ 'Meadow/Orbit/Moss Lichen.vcf': { firstName: 'Moss', lastName: 'Lichen', place: [{ value: 'Bundesplatz 3, 3005 Bern', type: 'Work', place }, { value: 'Typed only' }] } })
+    const all = await mock.api.commands.execute('contacts:list', { query: 'moss' })
+    expect(all.ok).toBe(true)
+    expect((all as { value: Contact[] }).value[0].place).toEqual([{ value: 'Bundesplatz 3, 3005 Bern', type: 'Work', place }, { value: 'Typed only' }])
+    const one = await mock.api.commands.execute('contacts:get', { name: 'moss lichen' })
+    expect(one.ok).toBe(true)
+    expect((one as { value: Contact }).value.place[0].place).toEqual(place)
+  })
+
   it('gets a contact by name, case-insensitively', async () => {
     const mock = setup()
     const result = await mock.api.commands.execute('contacts:get', { name: 'fox woodland' })

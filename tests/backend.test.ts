@@ -6,6 +6,7 @@ import type { FileBaseline } from '@valley/plugin-sdk/types'
 import config from '../config.json'
 import { FIELDS_LIMIT, NOTE_LIMIT, RESULT_LIMIT, register } from '../src/backend'
 import { foldLine } from '../src/vcard'
+import { cardAt } from './cards'
 
 const card = 'BEGIN:VCARD\r\nVERSION:4.0\r\nUID:test-person\r\nFN:River Moss\r\nN:Moss;River;;;\r\nX-CUSTOM:keep-me\r\nPHOTO:data:image/png;base64,AA==\r\nEND:VCARD\r\n'
 function fixture() {
@@ -65,6 +66,16 @@ it('keeps an empty folder in backend reads and creates cards at the realm root',
   expect(f.api.index.observe).toHaveBeenCalledWith({ extensions: ['.vcf'], fields: [] }, expect.any(Function))
   const created = await f.call('contacts.create', { fields: { firstName: 'Fern' } })
   expect(created.contact.relPath).toBe('Fern.vcf')
+})
+
+it('reads and updates a card whose address was picked on the map, coordinates included', async () => {
+  const f = fixture()
+  const place = { latitude: 46.948, longitude: 7.447, street: 'Bundesplatz', houseNumber: '3', postcode: '3005', city: 'Bern', country: 'Switzerland', countryCode: 'CH' }
+  f.files.set('People/Moss.vcf', cardAt('People/Moss.vcf', { firstName: 'Moss', place: [{ value: 'Bundesplatz 3, 3005 Bern', type: 'Work', place }] }))
+  const read = await f.call('contacts.read', { path: 'People/Moss.vcf' })
+  expect(read.contact.place).toEqual([{ value: 'Bundesplatz 3, 3005 Bern', type: 'Work', place }])
+  const updated = await f.call('contacts.update', { path: 'People/Moss.vcf', expected: read.baseline, patch: { note: 'Reviewed' } })
+  expect(updated.contact.place[0].place).toEqual(place)
 })
 
 it('reads paginated summaries and creates, updates, renames, deletes and restores exact vCards', async () => {

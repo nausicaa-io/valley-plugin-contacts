@@ -33,6 +33,8 @@ import { getStore, loadContacts } from './store'
 import { groupForName } from '@valley/plugin-sdk/groups'
 import { getAllContactGroups } from './groups'
 
+/** A picked address's structured parts (`AddressPlace`), as cards carry them on `place[].place`. */
+const addressPlaceResult = {"type": "object", "properties": {"name": {"type": "string", "maxLength": 65536}, "street": {"type": "string", "maxLength": 65536}, "houseNumber": {"type": "string", "maxLength": 65536}, "postcode": {"type": "string", "maxLength": 65536}, "city": {"type": "string", "maxLength": 65536}, "region": {"type": "string", "maxLength": 65536}, "country": {"type": "string", "maxLength": 65536}, "countryCode": {"type": "string", "maxLength": 65536}, "latitude": {"type": "number", "minimum": -90, "maximum": 90}, "longitude": {"type": "number", "minimum": -180, "maximum": 180}, "osm": {"type": "object", "properties": {"type": {"enum": ["node", "way", "relation"]}, "id": {"type": "integer"}}, "required": ["type", "id"], "additionalProperties": false}}, "required": ["latitude", "longitude"], "additionalProperties": false}
 const contactsResult = {
   "type": "object",
   "properties": {
@@ -179,7 +181,8 @@ const contactsResult = {
           "type": {
             "type": "string",
             "maxLength": 65536
-          }
+          },
+          "place": addressPlaceResult
         },
         "required": [
           "value"

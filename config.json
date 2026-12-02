@@ -756,6 +756,78 @@
                           "type": {
                             "type": "string",
                             "maxLength": 65536
+                          },
+                          "place": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "street": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "houseNumber": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "postcode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "city": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "region": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "country": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "countryCode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              "osm": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "enum": [
+                                      "node",
+                                      "way",
+                                      "relation"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "latitude",
+                              "longitude"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -1290,6 +1362,78 @@
                           "type": {
                             "type": "string",
                             "maxLength": 65536
+                          },
+                          "place": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "street": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "houseNumber": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "postcode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "city": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "region": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "country": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "countryCode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              "osm": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "enum": [
+                                      "node",
+                                      "way",
+                                      "relation"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "latitude",
+                              "longitude"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -1863,6 +2007,78 @@
                           "type": {
                             "type": "string",
                             "maxLength": 65536
+                          },
+                          "place": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "street": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "houseNumber": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "postcode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "city": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "region": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "country": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "countryCode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              "osm": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "enum": [
+                                      "node",
+                                      "way",
+                                      "relation"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "latitude",
+                              "longitude"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -2320,6 +2536,78 @@
                           "type": {
                             "type": "string",
                             "maxLength": 65536
+                          },
+                          "place": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "street": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "houseNumber": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "postcode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "city": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "region": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "country": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "countryCode": {
+                                "type": "string",
+                                "maxLength": 65536
+                              },
+                              "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                              },
+                              "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                              },
+                              "osm": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "enum": [
+                                      "node",
+                                      "way",
+                                      "relation"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "latitude",
+                              "longitude"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -2976,6 +3264,78 @@
                                   "type": {
                                     "type": "string",
                                     "maxLength": 65536
+                                  },
+                                  "place": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "street": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "houseNumber": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "postcode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "city": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "region": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "country": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "countryCode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "latitude": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      },
+                                      "longitude": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      "osm": {
+                                        "type": "object",
+                                        "properties": {
+                                          "type": {
+                                            "enum": [
+                                              "node",
+                                              "way",
+                                              "relation"
+                                            ]
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "required": [
+                                          "type",
+                                          "id"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "latitude",
+                                      "longitude"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -3294,6 +3654,78 @@
                               "type": {
                                 "type": "string",
                                 "maxLength": 65536
+                              },
+                              "place": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "street": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "houseNumber": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "postcode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "region": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "countryCode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "latitude": {
+                                    "type": "number",
+                                    "minimum": -90,
+                                    "maximum": 90
+                                  },
+                                  "longitude": {
+                                    "type": "number",
+                                    "minimum": -180,
+                                    "maximum": 180
+                                  },
+                                  "osm": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "node",
+                                          "way",
+                                          "relation"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "id"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "latitude",
+                                  "longitude"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -3615,6 +4047,78 @@
                                   "type": {
                                     "type": "string",
                                     "maxLength": 65536
+                                  },
+                                  "place": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "street": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "houseNumber": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "postcode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "city": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "region": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "country": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "countryCode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "latitude": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      },
+                                      "longitude": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      "osm": {
+                                        "type": "object",
+                                        "properties": {
+                                          "type": {
+                                            "enum": [
+                                              "node",
+                                              "way",
+                                              "relation"
+                                            ]
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "required": [
+                                          "type",
+                                          "id"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "latitude",
+                                      "longitude"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -4249,6 +4753,78 @@
                               "type": {
                                 "type": "string",
                                 "maxLength": 65536
+                              },
+                              "place": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "street": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "houseNumber": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "postcode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "region": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "countryCode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "latitude": {
+                                    "type": "number",
+                                    "minimum": -90,
+                                    "maximum": 90
+                                  },
+                                  "longitude": {
+                                    "type": "number",
+                                    "minimum": -180,
+                                    "maximum": 180
+                                  },
+                                  "osm": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "node",
+                                          "way",
+                                          "relation"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "id"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "latitude",
+                                  "longitude"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -4577,6 +5153,78 @@
                                   "type": {
                                     "type": "string",
                                     "maxLength": 65536
+                                  },
+                                  "place": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "street": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "houseNumber": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "postcode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "city": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "region": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "country": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "countryCode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "latitude": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      },
+                                      "longitude": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      "osm": {
+                                        "type": "object",
+                                        "properties": {
+                                          "type": {
+                                            "enum": [
+                                              "node",
+                                              "way",
+                                              "relation"
+                                            ]
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "required": [
+                                          "type",
+                                          "id"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "latitude",
+                                      "longitude"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -5262,6 +5910,78 @@
                               "type": {
                                 "type": "string",
                                 "maxLength": 65536
+                              },
+                              "place": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "street": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "houseNumber": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "postcode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "region": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "countryCode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "latitude": {
+                                    "type": "number",
+                                    "minimum": -90,
+                                    "maximum": 90
+                                  },
+                                  "longitude": {
+                                    "type": "number",
+                                    "minimum": -180,
+                                    "maximum": 180
+                                  },
+                                  "osm": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "node",
+                                          "way",
+                                          "relation"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "id"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "latitude",
+                                  "longitude"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -5748,6 +6468,78 @@
                                   "type": {
                                     "type": "string",
                                     "maxLength": 65536
+                                  },
+                                  "place": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "street": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "houseNumber": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "postcode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "city": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "region": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "country": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "countryCode": {
+                                        "type": "string",
+                                        "maxLength": 65536
+                                      },
+                                      "latitude": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                      },
+                                      "longitude": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                      },
+                                      "osm": {
+                                        "type": "object",
+                                        "properties": {
+                                          "type": {
+                                            "enum": [
+                                              "node",
+                                              "way",
+                                              "relation"
+                                            ]
+                                          },
+                                          "id": {
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "required": [
+                                          "type",
+                                          "id"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "latitude",
+                                      "longitude"
+                                    ],
+                                    "additionalProperties": false
                                   }
                                 },
                                 "required": [
@@ -6122,6 +6914,78 @@
                               "type": {
                                 "type": "string",
                                 "maxLength": 65536
+                              },
+                              "place": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "street": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "houseNumber": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "postcode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "region": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "countryCode": {
+                                    "type": "string",
+                                    "maxLength": 65536
+                                  },
+                                  "latitude": {
+                                    "type": "number",
+                                    "minimum": -90,
+                                    "maximum": 90
+                                  },
+                                  "longitude": {
+                                    "type": "number",
+                                    "minimum": -180,
+                                    "maximum": 180
+                                  },
+                                  "osm": {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "node",
+                                          "way",
+                                          "relation"
+                                        ]
+                                      },
+                                      "id": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "id"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "latitude",
+                                  "longitude"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
