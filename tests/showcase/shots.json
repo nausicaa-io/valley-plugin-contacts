@@ -1,0 +1,96 @@
+{
+  "realm": "preview",
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "shots": [
+    {
+      "name": "card",
+      "alt": "A client's contact card beside the address book, filtered to one group",
+      "steps": [
+        "key:Escape",
+        "open:contacts",
+        "side:contacts",
+        "close:left",
+        "click:contacts|.ct-groups-label|All contacts|left_sidebar",
+        "click:contacts|.ct-groups-label|Clients|left_sidebar",
+        "click:contacts|.ct-row-name|Mara Lindqvist|left_sidebar",
+        "wait:800",
+        "hclick:button[aria-label=\"View mode\"]|",
+        "wait:400",
+        "hclick:.ctx-menu-copy|Reading",
+        "wait:1200",
+        "eval:document.activeElement?.blur?.(),true"
+      ]
+    },
+    {
+      "name": "editor",
+      "alt": "Editing a contact with labeled phone numbers, addresses, organization and relations",
+      "steps": [
+        "key:Escape",
+        "open:contacts",
+        "close:",
+        "cmd:contacts:open|{\"name\":\"Mara Lindqvist\"}",
+        "wait:800",
+        "hclick:button.plugin-surface-menu|",
+        "wait:400",
+        "hclick:.ctx-menu-copy|Edit",
+        "wait:1500",
+        "eval:document.activeElement?.blur?.(),true"
+      ]
+    },
+    {
+      "name": "graph",
+      "alt": "Relationship graph of the studio's colleagues, clients, suppliers, family and friends",
+      "steps": [
+        "key:Escape",
+        "open:contacts",
+        "side:contacts",
+        "close:left",
+        "click:contacts|.ct-groups-label|All contacts|left_sidebar",
+        "click:contacts|.ct-row-name|Ana Ribeiro|left_sidebar",
+        "wait:600",
+        "close:",
+        "peval:contacts|(()=>{let a=7;Math.random=()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296};return true})()",
+        "cmd:contacts:open-graph",
+        "wait:1000",
+        "peval:contacts|(()=>{const c=document.querySelector('canvas');const r=c.getBoundingClientRect();const w=(d)=>c.dispatchEvent(new WheelEvent('wheel',{deltaY:d,bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));for(let i=0;i<30;i++)w(100);for(let i=0;i<28;i++)w(-100);return true})()",
+        "wait:6000",
+        "eval:document.activeElement?.blur?.(),true"
+      ]
+    },
+    {
+      "name": "birthdays",
+      "alt": "Birthdays from the address book in the Calendar month view and agenda, with the age",
+      "steps": [
+        "key:Escape",
+        "open:calendar",
+        "side:calendar",
+        "close:left",
+        "click:calendar|[role=tab]|Month",
+        "click:calendar|button|Today",
+        "peval:calendar|(()=>{const cells=[...document.querySelectorAll('.calendar-day-cell')];const i=cells.indexOf(document.querySelector('.calendar-day-cell.today'));cells[i-i%7+4].querySelector('.calendar-day-cell-head').click();return true})()",
+        "wait:3000",
+        "blur:calendar",
+        "blur:calendar|left_sidebar"
+      ]
+    },
+    {
+      "name": "codeblock",
+      "alt": "Contact cards embedded in a meeting note with contacts code blocks",
+      "steps": [
+        "key:Escape",
+        "cmd:file:open|{\"path\":\"Meetings/Launch contacts.md\"}",
+        "close:",
+        "wait:4000",
+        "eval:document.activeElement?.blur?.(),true"
+      ]
+    }
+  ]
+}
