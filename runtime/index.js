@@ -88,8 +88,8 @@ var Ht="valley";var zp=`.${Ht}`,Fp=`app.${Ht}`;function Fc(e){return e.trim().re
   border:1px solid var(--border-medium, rgba(128,128,128,.3)); background:none; color:var(--text-secondary);
   font-size:0.75rem; font-weight:600; cursor:pointer; }
 .ct-btn:hover { background:var(--hover-bg); color:var(--text-color); }
-.ct-btn.primary { background:var(--accent-color); color:#fff; border-color:transparent; }
-.ct-btn.primary:hover { filter:brightness(1.08); background:var(--accent-color); color:#fff; }
+.ct-btn.primary { background:var(--accent-color); color:var(--accent-button-text, #fff); border-color:transparent; }
+.ct-btn.primary:hover { filter:brightness(1.08); background:var(--accent-color); color:var(--accent-button-text, #fff); }
 .ct-btn.danger { color:var(--tint-red-text, #b91c1c); border-color:var(--tint-red-text, #b91c1c); }
 .ct-btn svg { width:14px; height:14px; }
 .ct-page-body { flex:1; min-height:0; overflow-y:auto; }
