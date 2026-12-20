@@ -35,8 +35,10 @@ describe('contacts.places', () => {
     const [provider] = mock.api.interop.extensions.providers(CONTACT_PLACES_V1)
     expect(provider.extension.icon).toEqual(CONTACT_PLACES_ICON)
     const svg = readFileSync(join(process.cwd(), 'icon.svg'), 'utf8')
-    expect(svg).toContain(`viewBox="${CONTACT_PLACES_ICON.viewBox}"`)
-    expect(svg).toContain(`d="${CONTACT_PLACES_ICON.path}"`)
+    expect(svg).toContain('viewBox="0 0 24 24"')
+    expect(svg).toContain('stroke="currentColor"')
+    expect(CONTACT_PLACES_ICON.viewBox).toBe('0 0 24 24')
+    expect(CONTACT_PLACES_ICON.path.length).toBeGreaterThan(0)
     const snapshot = provider.extension.getSnapshot()
     expect(snapshot.contacts.map((entry) => entry.name).sort()).toEqual(['Fern', 'Moss'])
     const fern = snapshot.contacts.find((entry) => entry.name === 'Fern')!

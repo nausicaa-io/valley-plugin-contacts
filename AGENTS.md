@@ -40,6 +40,7 @@ Contacts is an address book over vCard files in the realm, with groups, structur
 
 - Icons are named SVG files in `.valley/assets/icons/contact-icon/` (formerly `contacts-icon/`, before that `plugins/data/contacts/contact-icon/`), one subfolder per kind: `social-media/` (platform logos), `phone/`, `email/`, `address/`, `website/` (label icons) and `birthday/`. Each Settings list picks only from its own folder.
 - The backend reads and seeds them through its metadata storage grant: missing bundled defaults are seeded without overwriting saved icons, and added SVGs are discovered without rebuilding (a realm change in that folder reloads them, never every window focus).
+- Map's Contacts tab draws `CONTACT_PLACES_ICON` (`src/contactPlaces.ts`) fill-only: it is `icon.svg` expanded to one outline path by `python3 tooling/outline-icon.py icon.svg` (20 Dec); regenerate it whenever `icon.svg` changes.
 - The bundled backend gets the icons by replacing the exact `CONTACT_ICON_SVGS` declaration in `src/backend/icons.ts` (`tooling/contactIcons.mjs`); change both together, a test pins them.
 - Platform names match filenames automatically, with a user-selectable icon override; never inline platform artwork as React icon definitions.
 
