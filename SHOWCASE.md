@@ -1,5 +1,7 @@
 # Contacts
 
+## The people in your life, in your realm
+
 Keep the people you work and live with in your realm: contact cards with groups, relations and notes, a relationship graph, and birthdays in Calendar.
 
 ![A client's contact card beside the address book, filtered to one group](gallery/dark/card.png)
